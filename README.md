@@ -1,0 +1,122 @@
+# The Address Residences
+
+A modern, responsive, and performance-optimized residential real estate landing page for **The Address Residences**, built with Next.js 15, React 19, TypeScript, and Tailwind CSS.
+
+## Live Deployment
+
+- **Production URL**: [https://real-state-one-snowy.vercel.app/](https://real-state-one-snowy.vercel.app/)
+
+## Tech Stack
+
+- **Framework**: [Next.js 15](https://nextjs.org/) (App Router, React Server Components)
+- **Library**: [React 19](https://react.dev/)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/) & Vanilla CSS custom design tokens
+- **Typography**: [Manrope](https://fonts.google.com/specimen/Manrope) via `next/font/google`
+- **Asset Optimization**: Next.js Image component (`next/image`) serving modern WebP formats
+
+## Key Features & Architecture
+
+- **Responsive Sticky Navigation**: Single-row desktop layout with brand lockup, right-aligned anchor navigation with animated underline transitions, black pill CTA button with diagonal arrow hover animation, and an accessible mobile drawer with keyboard focus trap and Escape key listener.
+- **Immersive Wide Architectural Hero**: Scaled wide hero container (up to 1920px max width with responsive gutters), 82vh desktop height, balanced two-line heading (`clamp(42px, 4.6vw, 76px)`), restrained dark text overlay preserving architectural illumination, bottom-left creative white inverted cutout housing the "Schedule a Site Visit" pill CTA, and an understated "Scroll to explore" control.
+- **Project Overview**: Spacious 2-column layout pairing narrative context and New Chandigarh location badge with an aligned 2x2 statistics grid (5 Acres, 3 Towers, 200+ Residences, 2, 3 & 4 BHK) structured with block-level typography.
+- **Amenities Carousel**: 6 curated amenities with high-resolution WebP photography, native touch-friendly horizontal track with scroll-snap, accessible circular controls with real-time disabled state calculation, and smooth image scale transitions on hover.
+- **Architectural Gallery**: Asymmetrical 3-column editorial grid showcasing interior dining, living, bedroom, and exterior architecture with hover zoom and translucent dark caption pills.
+- **Interactive 3D Isometric Floor Plans**: Accessible tabbed interface (`role="tab"`) dynamically switching between furnished 3D isometric cutaway models for 2 BHK, 3 BHK, and 4 BHK layouts with smooth 250ms crossfade transitions and comprehensive specifications.
+- **Interactive Neighbourhood Visualization**: Isometric 3D architectural masterplan visualization with interactive destination selection highlighting travel times and active map pins.
+- **Split-Screen Enquiry Experience**: Contextual left card with high-resolution interior photography and direct lounge hours paired with a synchronized form featuring inline validation, accessible alerts, and automatic preference syncing with the floor plans section.
+- **Refined Semantic Footer**: Structured brand summary, navigation channels, demo disclosures, and a functional "Back to Top" control with reduced-motion support.
+- **Unified Animation System**: Lightweight `IntersectionObserver` scroll-triggered reveals with staggered delays and complete fallback support for `prefers-reduced-motion: reduce`.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18.18+ or 20+ (tested on Node.js v22.20.0)
+- npm 9+ or 10+
+
+### Installation
+
+```bash
+npm install
+```
+
+### Local Development Server
+
+Start the local development server:
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) (or the assigned port if 3000 is occupied) in your browser.
+
+### Production Build & Linting
+
+```bash
+# Type checking
+npx tsc --noEmit
+
+# Linting
+npm run lint
+
+# Optimized Production Build
+npm run build
+
+# Start Production Server
+npm run start
+```
+
+## Project Structure
+
+```text
+├── app/
+│   ├── globals.css          # Design tokens, responsive utilities & animation system
+│   ├── layout.tsx           # Root layout with Manrope font, SEO & Open Graph metadata
+│   ├── not-found.tsx        # Branded architectural 404 page
+│   ├── page.tsx             # Landing page composition
+│   └── icon.svg             # Monogram architectural favicon
+├── components/
+│   ├── Header.tsx           # Sticky nav, brand, underline transitions & mobile drawer
+│   ├── Hero.tsx             # Wide hero, inverted cutout CTA & scroll button
+│   ├── ProjectOverview.tsx  # Editorial copy & 2x2 statistics grid
+│   ├── Amenities.tsx        # Horizontal carousel with native scroll-snap
+│   ├── Gallery.tsx          # Asymmetric 3-column architectural gallery
+│   ├── FloorPlans.tsx       # 3D isometric floor plan switcher & event emitter
+│   ├── Location.tsx         # Interactive neighbourhood advantages & map pins
+│   ├── EnquiryForm.tsx      # Split-screen form with validation & floor plan sync
+│   ├── Footer.tsx           # Semantic footer & Back to Top button
+│   └── ScrollAnimator.tsx   # Lightweight IntersectionObserver reveal controller
+├── public/
+│   └── images/              # High-resolution optimized WebP assets
+├── next.config.mjs          # Next.js configuration
+├── tailwind.config.ts       # Tailwind theme extensions
+├── tsconfig.json            # TypeScript configuration
+└── README.md                # Project documentation
+```
+
+## Asset Credits & Licenses
+
+- `hero.webp`: Provided project architectural photography
+- `swimming-pool.webp`: Provided project architectural photography
+- `fitness-centre.webp`: Provided project architectural photography
+- `landscaped-garden.webp`: Provided project architectural photography
+- `clubhouse.webp`: Provided project architectural photography
+- `kids-play-area.webp`: Conceptual residential community playground photo
+- `walking-track.webp`: Photo by Robert Bye via [Unsplash](https://unsplash.com/photos/1519331379826-f10be5486c6f) (Unsplash License)
+- `gallery-dining.webp`: Photo by Spacejoy via [Unsplash](https://unsplash.com/photos/1617806118233-18e1de247200) (Unsplash License)
+- `gallery-living.webp`: Photo by R Architecture via [Unsplash](https://unsplash.com/photos/1600210492486-724fe5c67fb0) (Unsplash License)
+- `gallery-bedroom.webp`: Photo by Spacejoy via [Unsplash](https://unsplash.com/photos/1616594039964-ae9021a400a0) (Unsplash License)
+- `gallery-exterior.webp`: Photo by R Architecture via [Unsplash](https://unsplash.com/photos/1600585154526-990dced4db0d) (Unsplash License)
+- `floor-plan-2bhk.webp`: Realistic 3D isometric furnished cutaway render (2 Beds, 2 Baths, 1 Balcony, 1,250 sq. ft.)
+- `floor-plan-3bhk.webp`: Realistic 3D isometric furnished cutaway render (3 Beds, 3 Baths, 2 Balconies, 1,650 sq. ft.)
+- `floor-plan-4bhk.webp`: Realistic 3D isometric furnished cutaway render (4 Beds, 4 Baths, 3 Balconies, 2,200 sq. ft.)
+- `location-map.webp`: 3D isometric architectural neighbourhood masterplan visualization
+- `enquiry.webp`: Conceptual editorial architectural interior photography
+
+## Demo Limitations & Disclosures
+
+This website is a practical web developer assessment demonstration project:
+- **Floor Plans**: Conceptual 3D floor plans for illustrative purposes only.
+- **Neighbourhood Map**: Illustrative neighbourhood visualization. Travel times are fictional.
+- **Enquiry Form**: Validates user input in real time in-browser for interface demonstration without transmitting or storing personal data in an external database.
